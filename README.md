@@ -2,6 +2,8 @@
 
 **An interactive 3D smart-city digital twin that runs in the browser.**
 
+**[Open the live demo](https://nexus-city-theta.vercel.app/)**
+
 ![NEXUS City at sunset](docs/overview.jpg)
 
 Explore a living coastal city, change the weather and time of day, and trigger incidents to see how it responds. All city data is simulated; no real sensors or services are connected.

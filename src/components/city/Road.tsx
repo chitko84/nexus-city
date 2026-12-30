@@ -34,7 +34,7 @@ export function Road({ position, width, length, direction }: RoadProps) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.001, 0]} receiveShadow>
         <planeGeometry args={[planeWidth, planeHeight]} />
         <meshStandardMaterial
-          color={isRain ? '#1d292f' : isNight ? '#111a24' : '#35424a'}
+          color={isRain ? '#1d292f' : '#35424a'}
           roughness={isRain ? 0.76 : 0.9}
           metalness={isRain ? 0.18 : 0.06}
         />
@@ -57,7 +57,7 @@ export function Road({ position, width, length, direction }: RoadProps) {
           position={direction === 'horizontal' ? [offset, 0.004, 0] : [0, 0.004, offset]}
         >
           <planeGeometry args={dashSize} />
-          <meshBasicMaterial color={isNight ? '#81909b' : '#eee8d8'} transparent opacity={isRain ? 0.62 : 0.82} />
+          <meshBasicMaterial color={'#eee8d8'} transparent opacity={isRain ? 0.62 : 0.82} />
         </mesh>
       ))}
 
@@ -68,7 +68,7 @@ export function Road({ position, width, length, direction }: RoadProps) {
           position={direction === 'horizontal' ? [0, 0.003, offset] : [offset, 0.003, 0]}
         >
           <planeGeometry args={edgeSize} />
-          <meshBasicMaterial color={isNight ? '#40515f' : '#d0c4aa'} transparent opacity={isNight ? 0.52 : 0.72} />
+          <meshBasicMaterial color={'#d0c4aa'} transparent opacity={isNight ? 0.52 : 0.72} />
         </mesh>
       ))}
     </group>

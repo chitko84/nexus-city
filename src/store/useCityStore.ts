@@ -1,7 +1,12 @@
 import { create } from 'zustand'
+import { initialQuality } from '../world/quality'
 
 export type CameraMode = 'overview' | 'buildingFocus' | 'street'
 export type DashboardView = 'overview' | 'traffic' | 'energy' | 'environment' | 'events'
+
+export type TimeOfDay = 'day' | 'sunset' | 'night'
+export type WeatherMode = 'sunny' | 'rain' | 'fog'
+export type Quality = 'high' | 'balanced'
 
 interface CityState {
   selectedBuildingId: string | null
@@ -27,15 +32,20 @@ interface CityState {
   airQualityIndex: number
   updateCityMetrics: (elapsedSimSeconds: number) => void
   // Phase 8: Weather + Day/Night
-  weatherMode: 'sunny' | 'rain' | 'fog'
-  timeOfDay: 'day' | 'night'
-  setWeatherMode: (mode: 'sunny' | 'rain' | 'fog') => void
-  setTimeOfDay: (time: 'day' | 'night') => void
+  weatherMode: WeatherMode
+  timeOfDay: TimeOfDay
+  setWeatherMode: (mode: WeatherMode) => void
+  setTimeOfDay: (time: TimeOfDay) => void
   // Phase 9: City Events
   activeEvent: 'accident' | 'powerOutage' | 'fire' | 'pollutionSpike' | null
   eventPollutionModifier: number
   triggerEvent: (event: 'accident' | 'powerOutage' | 'fire' | 'pollutionSpike') => void
   clearEvent: () => void
+  // Presentation
+  quality: Quality
+  setQuality: (quality: Quality) => void
+  tourStep: number | null
+  setTourStep: (step: number | null) => void
 }
 
 export const useCityStore = create<CityState>((set) => ({
@@ -63,7 +73,7 @@ export const useCityStore = create<CityState>((set) => ({
   gridLoad: 65,
   renewablePercentage: 35,
   pollutionLevel: 50,
-  airQualityIndex: 75,
+  airQualityIndex: 57,
 
   updateCityMetrics: (elapsedSimSeconds) =>
     set((state) => {
@@ -110,8 +120,8 @@ export const useCityStore = create<CityState>((set) => ({
 
       const pollutionLevel = basePollutionLevel + (newEventModifier * 0.6)
 
-      const aqiBase = 85.0
-      const aqiWave = Math.sin(newSimTime * 0.02) * 55.0 + Math.cos(newSimTime * 0.09) * 5.0
+      const aqiBase = 52.0
+      const aqiWave = Math.sin(newSimTime * 0.02) * 24.0 + Math.cos(newSimTime * 0.09) * 5.0
       const peakEffect = (totalEnergyDemand - 12.0) * 4.0
       const airQualityIndex = Math.max(
         15,
@@ -131,7 +141,7 @@ export const useCityStore = create<CityState>((set) => ({
 
   // Phase 8 Default State
   weatherMode: 'sunny',
-  timeOfDay: 'day',
+  timeOfDay: 'sunset',
   setWeatherMode: (mode) => set({ weatherMode: mode }),
   setTimeOfDay: (time) => set({ timeOfDay: time }),
 
@@ -140,4 +150,9 @@ export const useCityStore = create<CityState>((set) => ({
   eventPollutionModifier: 0,
   triggerEvent: (event) => set({ activeEvent: event }),
   clearEvent: () => set({ activeEvent: null }),
+
+  quality: initialQuality(),
+  setQuality: (quality) => set({ quality }),
+  tourStep: null,
+  setTourStep: (tourStep) => set({ tourStep }),
 }))

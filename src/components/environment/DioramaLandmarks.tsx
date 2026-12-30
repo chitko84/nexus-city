@@ -19,8 +19,8 @@ export function DioramaLandmarks() {
     ferrisRef.current.rotation.z += delta * 0.08 * Math.min(simulationSpeed, 3)
   })
 
-  const facade = (day: string, night = '#17242c') => isNight ? night : new THREE.Color(day).multiplyScalar(rainDim)
-  const glass = isNight ? '#0c2430' : weatherMode === 'rain' ? '#527987' : '#89bfd0'
+  const facade = (day: string, _night?: string) => new THREE.Color(day).multiplyScalar(rainDim)
+  const glass = weatherMode === 'rain' ? '#527987' : '#89bfd0'
 
   return (
     <group>
@@ -57,7 +57,7 @@ export function DioramaLandmarks() {
         {[-2.1, 0, 2.1].map((x) => (
           <mesh key={x} position={[x, 1.12, 2.53]}>
             <boxGeometry args={[1.7, 1.85, 0.08]} />
-            <meshStandardMaterial color={isNight ? '#342b2d' : '#eee7d8'} roughness={0.5} metalness={0.24} />
+            <meshStandardMaterial color={'#eee7d8'} roughness={0.5} metalness={0.24} />
           </mesh>
         ))}
         <mesh position={[0, 2.68, 2.58]}>
@@ -176,7 +176,7 @@ export function DioramaLandmarks() {
       <group position={[27, 0.13, -30]}>
         <mesh receiveShadow>
           <boxGeometry args={[11, 0.16, 7]} />
-          <meshStandardMaterial color={isNight ? '#183027' : weatherMode === 'rain' ? '#486b5b' : '#5f9b73'} roughness={0.84} />
+          <meshStandardMaterial color={weatherMode === 'rain' ? '#486b5b' : '#5f9b73'} roughness={0.84} />
         </mesh>
         <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[1.35, 1.4, 32]} />
@@ -200,19 +200,19 @@ export function DioramaLandmarks() {
       <group position={[18, 0.14, -17]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <circleGeometry args={[3.2, 24]} />
-          <meshStandardMaterial color={isNight ? '#3b4548' : '#c9c2ae'} roughness={0.78} />
+          <meshStandardMaterial color={'#c9c2ae'} roughness={0.78} />
         </mesh>
         <mesh position={[0, 0.22, 0]}>
           <cylinderGeometry args={[1.25, 1.4, 0.4, 20]} />
-          <meshStandardMaterial color={isNight ? '#41515a' : '#a8b7b5'} roughness={0.62} />
+          <meshStandardMaterial color={'#a8b7b5'} roughness={0.62} />
         </mesh>
         <mesh position={[0, 0.44, 0]}>
           <cylinderGeometry args={[1.05, 1.05, 0.08, 20]} />
-          <meshStandardMaterial color={isNight ? '#154352' : '#56a7bb'} emissive="#287e94" emissiveIntensity={lightsOn ? 0.65 : 0.08} roughness={0.2} metalness={0.34} />
+          <meshStandardMaterial color={'#56a7bb'} emissive="#287e94" emissiveIntensity={lightsOn ? 0.65 : 0.08} roughness={0.2} metalness={0.34} />
         </mesh>
         <mesh position={[0, 1.05, 0]}>
           <coneGeometry args={[0.18, 1.35, 12]} />
-          <meshStandardMaterial color={isNight ? '#6abed0' : '#d8f3f4'} emissive="#51b4c6" emissiveIntensity={lightsOn ? 1.1 : 0.04} transparent opacity={0.78} />
+          <meshStandardMaterial color={'#d8f3f4'} emissive="#51b4c6" emissiveIntensity={lightsOn ? 1.1 : 0.04} transparent opacity={0.78} />
         </mesh>
       </group>
 
@@ -220,18 +220,18 @@ export function DioramaLandmarks() {
       <group position={[36, 0.2, -35]}>
         <mesh position={[0, 0.08, 0]} receiveShadow>
           <boxGeometry args={[7.6, 0.16, 4.4]} />
-          <meshStandardMaterial color={isNight ? '#28343a' : '#c9c0aa'} roughness={0.76} />
+          <meshStandardMaterial color={'#c9c0aa'} roughness={0.76} />
         </mesh>
         {[-2.4, 2.4].map((x) => (
           <mesh key={x} position={[x, 3.2, 0]} rotation={[0, 0, x < 0 ? -0.28 : 0.28]}>
             <boxGeometry args={[0.18, 6.3, 0.22]} />
-            <meshStandardMaterial color={isNight ? '#53666f' : '#e5ded0'} roughness={0.45} metalness={0.58} />
+            <meshStandardMaterial color={'#e5ded0'} roughness={0.45} metalness={0.58} />
           </mesh>
         ))}
         <group ref={ferrisRef} position={[0, 5.2, 0]}>
           <mesh>
             <torusGeometry args={[3.4, 0.14, 8, 32]} />
-            <meshStandardMaterial color={isNight ? '#6bd8e9' : '#e9dfca'} emissive="#45c4da" emissiveIntensity={lightsOn ? 1.4 : 0.04} metalness={0.58} roughness={0.38} />
+            <meshStandardMaterial color={'#e9dfca'} emissive="#45c4da" emissiveIntensity={lightsOn ? 1.4 : 0.04} metalness={0.58} roughness={0.38} />
           </mesh>
           {Array.from({ length: 8 }, (_, index) => {
             const angle = index * Math.PI / 4

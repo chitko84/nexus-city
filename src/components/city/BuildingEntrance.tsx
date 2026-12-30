@@ -9,7 +9,7 @@ interface BuildingEntranceProps {
 export function BuildingEntrance({ building, blackedOut }: BuildingEntranceProps) {
   const timeOfDay = useCityStore((state) => state.timeOfDay)
   const isNight = timeOfDay === 'night'
-  const facadeDepth = building.type === 'tower' ? building.depth * 0.8 : building.depth
+  const facadeDepth = building.depth
   const entranceWidth = building.use === 'retail' || building.use === 'commercial' ? 0.82 : 0.62
   const isWarmEntrance = building.use === 'residential' || building.use === 'hotel'
   const isHospital = building.use === 'hospital'

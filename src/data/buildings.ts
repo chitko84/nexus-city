@@ -15,7 +15,7 @@ export interface BuildingData {
   status: 'optimal' | 'warning' | 'critical'
 }
 
-export const buildingsData: BuildingData[] = [
+const surveyed: BuildingData[] = [
   // Block 1 (Top Left)
   {
     id: 'b1-1',
@@ -306,3 +306,11 @@ export const buildingsData: BuildingData[] = [
     status: 'optimal',
   },
 ]
+
+// Towers rise well above the district average so the core reads as the centre of the skyline.
+const verticalScale = { tower: 1.85, tiered: 1.5, standard: 1.2 } as const
+
+export const buildingsData: BuildingData[] = surveyed.map((building) => {
+  const height = building.height * verticalScale[building.type]
+  return { ...building, height, position: [building.position[0], height / 2, building.position[2]] }
+})

@@ -5,14 +5,16 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import * as THREE from 'three'
 import { buildingsData } from '../../data/buildings'
 import { useCityStore } from '../../store/useCityStore'
+import { tourStops } from '../../world/tour'
+import * as viewpoints from './viewpoints'
 import {
   resetStreetTouchMovement,
   streetTouchState,
   type StreetMovement,
 } from '../../controls/streetInput'
 
-const OVERVIEW_POSITION = new THREE.Vector3(68, 58, 75)
-const OVERVIEW_TARGET = new THREE.Vector3(1, 2, 2)
+const OVERVIEW_POSITION = new THREE.Vector3(...viewpoints.OVERVIEW_POSITION)
+const OVERVIEW_TARGET = new THREE.Vector3(...viewpoints.OVERVIEW_TARGET)
 const STREET_POSITION = new THREE.Vector3(4.2, 1.65, 10)
 const STREET_TARGET = new THREE.Vector3(4.2, 1.65, 0)
 const STREET_HEIGHT = 1.65
@@ -41,6 +43,11 @@ function constrainToStreetLevel(position: THREE.Vector3) {
   position.set(x, streetCameraHeight(x, z), z)
 }
 
+const IDLE_MS = 9000
+const viewPosition = new THREE.Vector3()
+const viewTarget = new THREE.Vector3()
+const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const keyMap: Partial<Record<string, StreetMovement>> = {
   KeyW: 'forward',
   KeyS: 'backward',
@@ -54,12 +61,17 @@ export function CameraController() {
   const cameraMode = useCityStore((state) => state.cameraMode)
   const setCameraMode = useCityStore((state) => state.setCameraMode)
   const selectedBuildingId = useCityStore((state) => state.selectedBuildingId)
-  const { camera, gl } = useThree()
+  const tourStep = useCityStore((state) => state.tourStep)
+  const { camera, gl, size } = useThree()
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const destinationPosition = useRef(OVERVIEW_POSITION.clone())
   const destinationTarget = useRef(OVERVIEW_TARGET.clone())
   const destinationQuaternion = useRef(new THREE.Quaternion())
   const transitionActive = useRef(false)
+  // The first move is a slow fly-in; later moves are quicker.
+  const transitionRate = useRef(0.95)
+  const introDone = useRef(false)
+  const lastInput = useRef(0)
   const yaw = useRef(0)
   const pitch = useRef(0)
   const isLooking = useRef(false)
@@ -91,8 +103,12 @@ export function CameraController() {
     }
 
     if (cameraMode === 'overview') {
-      destinationPosition.current.copy(OVERVIEW_POSITION)
-      destinationTarget.current.copy(OVERVIEW_TARGET)
+      const stop = tourStep === null ? null : tourStops[tourStep]
+      destinationPosition.current.copy(stop ? viewPosition.set(...stop.position) : OVERVIEW_POSITION)
+      destinationTarget.current.copy(stop ? viewTarget.set(...stop.target) : OVERVIEW_TARGET)
+      // Narrow screens stand further back so the same buildings stay in view.
+      const narrow = THREE.MathUtils.clamp(1.25 / (size.width / size.height), 1, 1.75)
+      destinationPosition.current.sub(destinationTarget.current).multiplyScalar(narrow).add(destinationTarget.current)
     } else if (cameraMode === 'buildingFocus' && selectedBuilding) {
       const target = new THREE.Vector3(...selectedBuilding.position)
       const largestDimension = Math.max(
@@ -119,8 +135,28 @@ export function CameraController() {
       pitch.current = 0
     }
 
+    transitionRate.current = !introDone.current ? 0.95 : tourStep !== null ? 1.3 : 2.6
     transitionActive.current = true
-  }, [camera, cameraMode, selectedBuilding, setCameraMode])
+    // The window size only matters at the moment a move starts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [camera, cameraMode, selectedBuilding, setCameraMode, tourStep])
+
+  useEffect(() => {
+    const controls = controlsRef.current
+    if (!controls) return
+    // Grabbing the view always wins over an automatic move.
+    const takeOver = () => {
+      transitionActive.current = false
+      introDone.current = true
+      lastInput.current = performance.now()
+    }
+    controls.addEventListener('start', takeOver)
+    controls.addEventListener('end', takeOver)
+    return () => {
+      controls.removeEventListener('start', takeOver)
+      controls.removeEventListener('end', takeOver)
+    }
+  }, [])
 
   useEffect(() => {
     if (cameraMode !== 'street') {
@@ -240,8 +276,13 @@ export function CameraController() {
     const controls = controlsRef.current
 
     if (transitionActive.current) {
-      const blend = 1 - Math.exp(-delta * 3.2)
+      const blend = 1 - Math.exp(-Math.min(delta, 0.1) * transitionRate.current)
+      const heldHeight = camera.position.y
       camera.position.lerp(destinationPosition.current, blend)
+      // Stay above the rooftops until the camera is nearly over the street, then drop down.
+      if (cameraMode === 'street' && Math.hypot(camera.position.x - destinationPosition.current.x, camera.position.z - destinationPosition.current.z) > 1.5) {
+        camera.position.y = THREE.MathUtils.lerp(heldHeight, Math.max(heldHeight, 20), blend)
+      }
 
       if (cameraMode === 'street') {
         camera.quaternion.slerp(destinationQuaternion.current, blend)
@@ -250,21 +291,15 @@ export function CameraController() {
         controls.update()
       }
 
-      const positionSettled = camera.position.distanceToSquared(destinationPosition.current) < 0.0025
+      const positionSettled = camera.position.distanceToSquared(destinationPosition.current) < 0.04
       const targetSettled =
         cameraMode === 'street'
           ? camera.quaternion.angleTo(destinationQuaternion.current) < 0.006
-          : !controls || controls.target.distanceToSquared(destinationTarget.current) < 0.0025
+          : !controls || controls.target.distanceToSquared(destinationTarget.current) < 0.04
 
       if (positionSettled && targetSettled) {
-        camera.position.copy(destinationPosition.current)
-        if (cameraMode === 'street') {
-          camera.quaternion.copy(destinationQuaternion.current)
-        } else if (controls) {
-          controls.target.copy(destinationTarget.current)
-          controls.update()
-        }
         transitionActive.current = false
+        introDone.current = true
       }
       return
     }
@@ -272,7 +307,11 @@ export function CameraController() {
     if (cameraMode === 'overview' && controls) {
       const forwardInput = Number(overviewKeys.current.forward) - Number(overviewKeys.current.backward)
       const rightInput = Number(overviewKeys.current.right) - Number(overviewKeys.current.left)
+      const idle = performance.now() - lastInput.current > IDLE_MS
+      controls.autoRotate = !reducedMotion && (tourStep !== null || idle)
       if (forwardInput !== 0 || rightInput !== 0) {
+        lastInput.current = performance.now()
+        controls.autoRotate = false
         overviewForward.current.copy(controls.target).sub(camera.position).setY(0).normalize()
         overviewRight.current.set(-overviewForward.current.z, 0, overviewForward.current.x)
         overviewMovement.current
@@ -324,6 +363,7 @@ export function CameraController() {
       ref={controlsRef}
       enabled={cameraMode !== 'street'}
       enableDamping
+      autoRotateSpeed={0.22}
       dampingFactor={0.06}
       enablePan={cameraMode === 'overview'}
       screenSpacePanning
@@ -334,7 +374,7 @@ export function CameraController() {
       minDistance={cameraMode === 'buildingFocus' ? Math.max(3.5, focusSize * 0.6) : 5}
       maxDistance={cameraMode === 'buildingFocus' ? Math.max(10, focusSize * 2.5) : 155}
       minPolarAngle={cameraMode === 'buildingFocus' ? 0.35 : 0}
-      maxPolarAngle={Math.PI / 2 - 0.05}
+      maxPolarAngle={Math.PI / 2 - 0.03}
     />
   )
 }

@@ -136,18 +136,18 @@ export function DioramaDetails() {
     }
   }, [matrices])
 
-  const concrete = isNight ? '#3d4a50' : weatherMode === 'rain' ? '#777d77' : '#b9b1a0'
-  const glass = isNight ? '#102a35' : weatherMode === 'rain' ? '#5f858b' : '#91bdc4'
+  const concrete = weatherMode === 'rain' ? '#777d77' : '#b9b1a0'
+  const glass = weatherMode === 'rain' ? '#5f858b' : '#91bdc4'
 
   return (
     <group>
       <instancedMesh ref={seatRef} args={[undefined, undefined, benches.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={isNight ? '#3d4e55' : '#9a7654'} roughness={0.7} metalness={0.25} />
+        <meshStandardMaterial color={'#9a7654'} roughness={0.7} metalness={0.25} />
       </instancedMesh>
       <instancedMesh ref={backRef} args={[undefined, undefined, benches.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={isNight ? '#34454d' : '#8b694b'} roughness={0.72} metalness={0.22} />
+        <meshStandardMaterial color={'#8b694b'} roughness={0.72} metalness={0.22} />
       </instancedMesh>
       <instancedMesh ref={planterRef} args={[undefined, undefined, planters.length]}>
         <boxGeometry args={[1, 1, 1]} />
@@ -155,35 +155,35 @@ export function DioramaDetails() {
       </instancedMesh>
       <instancedMesh ref={shrubRef} args={[undefined, undefined, planters.length]}>
         <dodecahedronGeometry args={[0.7, 0]} />
-        <meshStandardMaterial color={isNight ? '#153326' : '#4f8c5d'} roughness={1} flatShading />
+        <meshStandardMaterial color={'#4f8c5d'} roughness={1} flatShading />
       </instancedMesh>
       <instancedMesh ref={bollardRef} args={[undefined, undefined, bollards.length]}>
         <cylinderGeometry args={[1, 1, 1, 7]} />
-        <meshStandardMaterial color={isNight ? '#50616a' : '#e0d8c8'} emissive="#55c9da" emissiveIntensity={lightsOn ? 0.35 : 0} roughness={0.42} metalness={0.6} />
+        <meshStandardMaterial color={'#e0d8c8'} emissive="#55c9da" emissiveIntensity={lightsOn ? 0.35 : 0} roughness={0.42} metalness={0.6} />
       </instancedMesh>
       <instancedMesh ref={binRef} args={[undefined, undefined, bins.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={isNight ? '#34464d' : '#6e817d'} roughness={0.68} metalness={0.38} />
+        <meshStandardMaterial color={'#6e817d'} roughness={0.68} metalness={0.38} />
       </instancedMesh>
       <instancedMesh ref={carRef} args={[undefined, undefined, parkedCars.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial vertexColors roughness={0.44} metalness={0.34} />
+        <meshStandardMaterial roughness={0.44} metalness={0.34} />
       </instancedMesh>
       <instancedMesh ref={cabinRef} args={[undefined, undefined, parkedCars.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={isNight ? '#0c1a22' : '#8fb2ba'} roughness={0.2} metalness={0.52} />
+        <meshStandardMaterial color={'#8fb2ba'} roughness={0.2} metalness={0.52} />
       </instancedMesh>
       <instancedMesh ref={signPostRef} args={[undefined, undefined, signPositions.length]}>
         <cylinderGeometry args={[1, 1, 1, 6]} />
-        <meshStandardMaterial color={isNight ? '#53646d' : '#d2d1c8'} metalness={0.68} roughness={0.42} />
+        <meshStandardMaterial color={'#d2d1c8'} metalness={0.68} roughness={0.42} />
       </instancedMesh>
       <instancedMesh ref={signPlateRef} args={[undefined, undefined, signPositions.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={isNight ? '#1b5263' : '#5d9bad'} emissive="#2e8ba1" emissiveIntensity={lightsOn ? 0.8 : 0.05} roughness={0.42} metalness={0.4} />
+        <meshStandardMaterial color={'#5d9bad'} emissive="#2e8ba1" emissiveIntensity={lightsOn ? 0.8 : 0.05} roughness={0.42} metalness={0.4} />
       </instancedMesh>
       <instancedMesh ref={crossingRef} args={[undefined, undefined, matrices.crossings.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshBasicMaterial color={isNight ? '#aab3b6' : '#f1eadb'} transparent opacity={isNight ? 0.68 : 0.92} />
+        <meshBasicMaterial color={'#f1eadb'} transparent opacity={isNight ? 0.68 : 0.92} />
       </instancedMesh>
 
       {[
@@ -192,17 +192,17 @@ export function DioramaDetails() {
         <group key={`${x}-${z}`} position={[x, y, z]} rotation={[0, rotation, 0]}>
           <mesh position={[0, 1.35, 0]}>
             <boxGeometry args={[2.8, 0.14, 1.15]} />
-            <meshStandardMaterial color={isNight ? '#37525e' : '#89b7bd'} transparent opacity={0.78} roughness={0.24} metalness={0.52} />
+            <meshStandardMaterial color={'#89b7bd'} transparent opacity={0.78} roughness={0.24} metalness={0.52} />
           </mesh>
           {[-1.25, 1.25].map((support) => (
             <mesh key={support} position={[support, 0.65, 0]}>
               <boxGeometry args={[0.07, 1.3, 0.07]} />
-              <meshStandardMaterial color={isNight ? '#596970' : '#dad6c9'} metalness={0.66} roughness={0.42} />
+              <meshStandardMaterial color={'#dad6c9'} metalness={0.66} roughness={0.42} />
             </mesh>
           ))}
           <mesh position={[0, 0.45, 0.35]}>
             <boxGeometry args={[2.1, 0.1, 0.42]} />
-            <meshStandardMaterial color={isNight ? '#405058' : '#a7805a'} roughness={0.7} metalness={0.25} />
+            <meshStandardMaterial color={'#a7805a'} roughness={0.7} metalness={0.25} />
           </mesh>
         </group>
       ))}
@@ -211,7 +211,7 @@ export function DioramaDetails() {
       <group position={[-35, 0.18, -15]}>
         <mesh position={[0, 0.03, 0]}>
           <cylinderGeometry args={[2.2, 2.2, 0.08, 18]} />
-          <meshStandardMaterial color={isNight ? '#26342e' : '#d8c58e'} roughness={0.9} />
+          <meshStandardMaterial color={'#d8c58e'} roughness={0.9} />
         </mesh>
         <mesh position={[-0.6, 0.85, 0]} rotation={[0, 0, -0.42]}>
           <boxGeometry args={[0.55, 1.8, 0.75]} />
@@ -232,7 +232,7 @@ export function DioramaDetails() {
           </mesh>
           <mesh position={[0, 1.48, 0]}>
             <boxGeometry args={[1.65, 0.14, 1.42]} />
-            <meshStandardMaterial color={isNight ? '#3b4b52' : '#f0e7d5'} roughness={0.52} />
+            <meshStandardMaterial color={'#f0e7d5'} roughness={0.52} />
           </mesh>
           <mesh position={[0, 0.78, 0.59]}>
             <boxGeometry args={[0.88, 0.48, 0.04]} />

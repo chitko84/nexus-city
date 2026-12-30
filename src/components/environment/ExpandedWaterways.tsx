@@ -47,32 +47,15 @@ export function ExpandedWaterways() {
     if (canalBoatRef.current) canalBoatRef.current.position.set(12 + canalProgress.current * 55, 0.16, -43.2)
   })
 
-  const water = isNight
-    ? '#041723'
-    : weatherMode === 'rain'
-      ? '#315865'
-      : weatherMode === 'fog'
-        ? '#75999d'
-        : '#328aa0'
-  const bridge = isNight ? '#27343a' : weatherMode === 'rain' ? '#707976' : '#b8af9e'
+  const bridge = weatherMode === 'rain' ? '#707976' : '#b8af9e'
 
   return (
     <group>
-      {/* Broader bay and a navigable inlet visually tie the port to the southern districts. */}
-      <mesh position={[91, -0.085, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-3}>
-        <planeGeometry args={[86, 170]} />
-        <meshStandardMaterial color={water} emissive={isNight ? '#061a26' : '#0b3440'} emissiveIntensity={isNight ? 0.25 : 0.1} roughness={weatherMode === 'rain' ? 0.34 : 0.22} metalness={0.48} transparent opacity={weatherMode === 'fog' ? 0.64 : 0.9} />
-      </mesh>
-      <mesh position={[39, -0.055, -43]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[62, 8]} />
-        <meshStandardMaterial color={water} roughness={0.28} metalness={0.44} />
-      </mesh>
-
       {/* Stone-edged canal, three crossings, and a marina boardwalk. */}
       {[-47.05, -38.95].map((z) => (
         <mesh key={z} position={[38, 0.12, z]}>
           <boxGeometry args={[63, 0.3, 0.35]} />
-          <meshStandardMaterial color={isNight ? '#3a474c' : '#a49e91'} roughness={0.72} metalness={0.18} />
+          <meshStandardMaterial color={'#a49e91'} roughness={0.72} metalness={0.18} />
         </mesh>
       ))}
       {[17, 33, 51].map((x, index) => (
@@ -96,7 +79,7 @@ export function ExpandedWaterways() {
 
       <mesh position={[46, 0.16, -37.5]} receiveShadow>
         <boxGeometry args={[25, 0.24, 2.3]} />
-        <meshStandardMaterial color={isNight ? '#3d4647' : '#b39c7b'} roughness={0.72} metalness={0.25} />
+        <meshStandardMaterial color={'#b39c7b'} roughness={0.72} metalness={0.25} />
       </mesh>
       {[36, 41, 46, 51, 56].map((x) => (
         <group key={x} position={[x, 0.24, -36]}>

@@ -101,9 +101,9 @@ export function AerialActivity() {
       <group ref={helicopterA} position={[35, 20, 0]} scale={0.78}><Helicopter color="#e0a84d" lightsOn={lightsOn} /></group>
       <group ref={helicopterB} position={[-26, 25, 22]} scale={0.66}><Helicopter color="#5b94aa" lightsOn={lightsOn} /></group>
       <group ref={balloonGroup}>
-        <group position={[-53, 29, -40]} scale={1.2}><Balloon color="#d98768" opacity={atmosphericOpacity} /></group>
+        <group position={[-60, 34, -48]} scale={1.1}><Balloon color="#d98768" opacity={atmosphericOpacity} /></group>
         <group position={[4, 35, -66]} scale={0.9}><Balloon color="#e5bd61" opacity={atmosphericOpacity * 0.82} /></group>
-        <group position={[51, 31, 52]} scale={1.05}><Balloon color="#73a99d" opacity={atmosphericOpacity * 0.72} /></group>
+        <group position={[-20, 27, 34]} scale={0.8}><Balloon color="#73a99d" opacity={atmosphericOpacity * 0.72} /></group>
       </group>
     </group>
   )

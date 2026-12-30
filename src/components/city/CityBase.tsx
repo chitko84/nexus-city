@@ -1,16 +1,9 @@
-import { Edges } from '@react-three/drei'
 import { useCityStore } from '../../store/useCityStore'
 
 const districtCenters: [number, number][] = [
   [-10, -10], [0, -10], [10, -10],
   [-10, 0], [0, 0], [10, 0],
   [-10, 10], [0, 10], [10, 10],
-]
-
-const nightDistrictColors = [
-  '#121f27', '#101b24', '#142129',
-  '#101c23', '#0d1820', '#111d25',
-  '#142229', '#101c24', '#121f28',
 ]
 
 const dayDistrictColors = [
@@ -20,17 +13,14 @@ const dayDistrictColors = [
 ]
 
 export function CityBase() {
-  const timeOfDay = useCityStore((state) => state.timeOfDay)
   const weatherMode = useCityStore((state) => state.weatherMode)
-  const isNight = timeOfDay === 'night'
-  const districtColors = isNight || weatherMode === 'rain' ? nightDistrictColors : dayDistrictColors
+  const districtColors = dayDistrictColors
 
   return (
     <group>
       <mesh position={[0, -0.1, 0]} receiveShadow>
         <boxGeometry args={[34, 0.18, 34]} />
-        <meshStandardMaterial color={isNight ? '#0b141c' : weatherMode === 'rain' ? '#4b5658' : '#777f7a'} roughness={0.9} metalness={0.08} />
-        <Edges color={isNight ? '#111f29' : '#687b7b'} threshold={20} />
+        <meshStandardMaterial color={weatherMode === 'rain' ? '#4b5658' : '#777f7a'} roughness={0.9} metalness={0.08} />
       </mesh>
 
       {districtCenters.map(([x, z], index) => (

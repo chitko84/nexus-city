@@ -1,20 +1,19 @@
 import { useCityStore } from '../../store/useCityStore'
 
 export function TransitHub() {
-  const timeOfDay = useCityStore((state) => state.timeOfDay)
   const activeEvent = useCityStore((state) => state.activeEvent)
-  const isNight = timeOfDay === 'night'
+  const timeOfDay = useCityStore((state) => state.timeOfDay)
   const lightsOn = timeOfDay === 'night' && activeEvent !== 'powerOutage'
 
   return (
     <group position={[-1, 0.08, 27]}>
       <mesh position={[0, 0.06, 0]} receiveShadow>
         <boxGeometry args={[12, 0.12, 7]} />
-        <meshStandardMaterial color={isNight ? '#232e33' : '#aaa99e'} roughness={0.84} metalness={0.18} />
+        <meshStandardMaterial color={'#aaa99e'} roughness={0.84} metalness={0.18} />
       </mesh>
       <mesh position={[4.3, 1.25, 0]}>
         <boxGeometry args={[3.2, 2.5, 6]} />
-        <meshStandardMaterial color={isNight ? '#2d414b' : '#8eabb1'} roughness={0.52} metalness={0.46} />
+        <meshStandardMaterial color={'#8eabb1'} roughness={0.52} metalness={0.46} />
       </mesh>
       <mesh position={[4.3, 1.5, -3.04]}>
         <boxGeometry args={[2.35, 0.78, 0.08]} />
@@ -25,7 +24,7 @@ export function TransitHub() {
         <group key={x} position={[x, 0, 0]}>
           <mesh position={[0, 2, 0]}>
             <boxGeometry args={[2, 0.13, 6]} />
-            <meshStandardMaterial color={isNight ? '#3b5965' : '#7fadb5'} transparent opacity={0.78} roughness={0.24} metalness={0.56} />
+            <meshStandardMaterial color={'#7fadb5'} transparent opacity={0.78} roughness={0.24} metalness={0.56} />
           </mesh>
           {[-2.5, 2.5].map((z) => (
             <mesh key={z} position={[0, 1, z]}>

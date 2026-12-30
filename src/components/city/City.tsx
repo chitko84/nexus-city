@@ -6,7 +6,6 @@ import { useCityStore } from '../../store/useCityStore'
 import { Building } from './Building'
 import { Road } from './Road'
 import { Sidewalk } from './Sidewalk'
-import { InstancedTrees } from './InstancedTrees'
 import { StreetLight } from './StreetLight'
 import { TrafficLight } from './TrafficLight'
 import { Vehicle } from './Vehicle'
@@ -60,34 +59,6 @@ export function City() {
     }
   })
 
-  // Tree locations
-  const treePositions: [number, number, number][] = [
-    [-14, 0, -outerOffset],
-    [-10, 0, -outerOffset],
-    [-outerOffset, 0, -14],
-    [-outerOffset, 0, -10],
-    [14, 0, -outerOffset],
-    [10, 0, -outerOffset],
-    [outerOffset, 0, -14],
-    [outerOffset, 0, -10],
-    [-14, 0, outerOffset],
-    [-10, 0, outerOffset],
-    [-outerOffset, 0, 14],
-    [-outerOffset, 0, 10],
-    [14, 0, outerOffset],
-    [10, 0, outerOffset],
-    [outerOffset, 0, 14],
-    [outerOffset, 0, 10],
-    [-innerOffset, 0, 0],
-    [-innerOffset, 0, 2],
-    [innerOffset, 0, 0],
-    [innerOffset, 0, 2],
-    [0, 0, -innerOffset],
-    [2, 0, -innerOffset],
-    [0, 0, innerOffset],
-    [2, 0, innerOffset],
-  ]
-
   // Streetlight locations (illumination)
   const streetLightPositions: { pos: [number, number, number]; rotY: number }[] = [
     { pos: [-innerOffset, 0, -12], rotY: 0 },
@@ -140,9 +111,6 @@ export function City() {
       <Sidewalk position={[0, 0, -innerOffset]} width={sidewalkWidth} length={citySize} direction="horizontal" />
       <Sidewalk position={[0, 0, innerOffset]} width={sidewalkWidth} length={citySize} direction="horizontal" />
       <Sidewalk position={[0, 0, outerOffset]} width={sidewalkWidth} length={citySize} direction="horizontal" />
-
-      {/* 3. Vegetation (Trees) */}
-      <InstancedTrees positions={treePositions} />
 
       {/* 4. Infrastructure (Street Lights) */}
       {streetLightPositions.map((light, index) => (

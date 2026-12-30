@@ -53,7 +53,7 @@ export function PortDistrict() {
     }
   }, [containerMatrices, lightMatrices])
 
-  const dockColor = isNight ? '#29363b' : weatherMode === 'rain' ? '#59635f' : '#8f9188'
+  const dockColor = weatherMode === 'rain' ? '#59635f' : '#8f9188'
   const lightsOn = isNight && !blackout
 
   return (
@@ -67,27 +67,27 @@ export function PortDistrict() {
 
       <mesh position={[30, 1.65, 31]}>
         <boxGeometry args={[8.5, 3.2, 5]} />
-        <meshStandardMaterial color={isNight ? '#303b40' : '#9a9f98'} roughness={0.68} metalness={0.4} />
+        <meshStandardMaterial color={'#9a9f98'} roughness={0.68} metalness={0.4} />
       </mesh>
-      <mesh position={[30, 3.31, 31]} rotation={[0, 0, Math.PI / 4]}>
-        <boxGeometry args={[6, 0.16, 5.2]} />
+      <mesh position={[30, 3.31, 31]}>
+        <boxGeometry args={[8.7, 0.16, 5.2]} />
         <meshStandardMaterial color="#46545a" roughness={0.46} metalness={0.64} />
       </mesh>
 
       <instancedMesh ref={containerRef} args={[undefined, undefined, containerData.length]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial vertexColors roughness={0.62} metalness={0.34} />
+        <meshStandardMaterial roughness={0.62} metalness={0.34} />
       </instancedMesh>
 
       {[39, 51].map((x) => (
         <group key={x} position={[x, 0.35, 29]}>
           <mesh position={[0, 2.4, 0]}>
             <boxGeometry args={[0.28, 4.8, 0.34]} />
-            <meshStandardMaterial color={isNight ? '#637079' : '#d5a958'} roughness={0.48} metalness={0.7} />
+            <meshStandardMaterial color={'#d5a958'} roughness={0.48} metalness={0.7} />
           </mesh>
           <mesh position={[1.4, 4.65, 0]}>
             <boxGeometry args={[3.1, 0.24, 0.3]} />
-            <meshStandardMaterial color={isNight ? '#77858c' : '#e0bd72'} roughness={0.4} metalness={0.72} />
+            <meshStandardMaterial color={'#e0bd72'} roughness={0.4} metalness={0.72} />
           </mesh>
           <mesh position={[2.7, 3.3, 0]}>
             <boxGeometry args={[0.08, 2.6, 0.08]} />

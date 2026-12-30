@@ -12,16 +12,16 @@ export function TrainStation() {
         <group key={side} position={[-18, 0, 19 + side * 0.09]}>
           <mesh position={[0, 0.34, 0]} receiveShadow>
             <boxGeometry args={[24, 0.38, 1.75]} />
-            <meshStandardMaterial color={isNight ? '#3a464c' : '#b7b1a3'} roughness={0.78} metalness={0.24} />
+            <meshStandardMaterial color={'#b7b1a3'} roughness={0.78} metalness={0.24} />
           </mesh>
           <mesh position={[0, 2.25, 0]}>
             <boxGeometry args={[21, 0.16, 1.9]} />
-            <meshStandardMaterial color={isNight ? '#405b66' : '#7ea9b0'} transparent opacity={0.76} roughness={0.22} metalness={0.58} />
+            <meshStandardMaterial color={'#7ea9b0'} transparent opacity={0.76} roughness={0.22} metalness={0.58} />
           </mesh>
           {[-9, -3, 3, 9].map((x) => (
             <mesh key={x} position={[x, 1.25, 0]}>
               <cylinderGeometry args={[0.07, 0.09, 2.3, 6]} />
-              <meshStandardMaterial color={isNight ? '#63727a' : '#d7d1c4'} roughness={0.38} metalness={0.74} />
+              <meshStandardMaterial color={'#d7d1c4'} roughness={0.38} metalness={0.74} />
             </mesh>
           ))}
           {[-7, 0, 7].map((x) => (
@@ -41,7 +41,7 @@ export function TrainStation() {
       <group position={[-18, 0, 23.3]}>
         <mesh position={[0, 1.55, 0]}>
           <boxGeometry args={[11, 3.1, 4.6]} />
-          <meshStandardMaterial color={isNight ? '#24343e' : '#9aaeb2'} roughness={0.48} metalness={0.46} />
+          <meshStandardMaterial color={'#9aaeb2'} roughness={0.48} metalness={0.46} />
         </mesh>
         <mesh position={[0, 1.4, -2.33]}>
           <boxGeometry args={[7.4, 1.9, 0.08]} />
@@ -53,7 +53,7 @@ export function TrainStation() {
         </mesh>
         <mesh position={[0, 3.2, 0]}>
           <boxGeometry args={[11.6, 0.16, 5]} />
-          <meshStandardMaterial color={isNight ? '#43545d' : '#d5cebd'} roughness={0.44} metalness={0.68} />
+          <meshStandardMaterial color={'#d5cebd'} roughness={0.44} metalness={0.68} />
         </mesh>
       </group>
     </group>

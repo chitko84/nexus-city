@@ -79,6 +79,8 @@ export function Building({ data }: { data: BuildingData }) {
   }
 
   const ringSize = Math.hypot(width, depth) / 2
+  // Setbacks and masts can leave the roof below the nominal height, so the fire sits on the top volume.
+  const roofTop = Math.max(...volumes.map((box) => box.y + box.h / 2))
   return (
     <group position={position} onPointerOver={handleOver} onPointerOut={handleOut} onClick={handleClick}>
       <group position={[0, -height / 2, 0]}>
@@ -113,7 +115,7 @@ export function Building({ data }: { data: BuildingData }) {
         </group>
       )}
 
-      {onFire && <FireEffect y={height / 2} spread={Math.min(width, depth) * 0.32} />}
+      {onFire && <FireEffect y={roofTop - height / 2 - 0.15} spread={Math.min(width, depth) * 0.32} />}
     </group>
   )
 }

@@ -3,8 +3,8 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useCityStore } from '../../store/useCityStore'
 
-const FLAMES = 26
-const SMOKE = 22
+const FLAMES = 150
+const SMOKE = 60
 
 export function FireEffect({ y, spread }: { y: number; spread: number }) {
   const flameRef = useRef<THREE.InstancedMesh>(null)
@@ -24,12 +24,12 @@ export function FireEffect({ y, spread }: { y: number; spread: number }) {
       const life = (time.current * (0.7 + (i % 5) * 0.09) + i / FLAMES) % 1
       const angle = i * 2.4
       const radius = spread * Math.sqrt(((i * 7) % FLAMES) / FLAMES) * (1 - life * 0.6)
-      dummy.position.set(Math.cos(angle) * radius, y + life * 2, Math.sin(angle) * radius)
-      const size = Math.sin(Math.min(1, life * 1.15) * Math.PI) * 0.34 + 0.02
-      dummy.scale.set(size, size * 1.7, size)
+      dummy.position.set(Math.cos(angle) * radius + life * life * 0.7 + Math.sin(time.current * 5 + i) * 0.09, y + life * (1.5 + (i % 11) * 0.16), Math.sin(angle) * radius)
+      const size = Math.sin(Math.min(1, life * 1.15) * Math.PI) * (0.1 + (i % 7) * 0.028) + 0.01
+      dummy.scale.set(size, size * 2.3, size)
       dummy.updateMatrix()
       flames.setMatrixAt(i, dummy.matrix)
-      flames.setColorAt(i, color.setRGB(1.9, 0.75 * (1 - life) + 0.12, 0.12 * (1 - life)))
+      flames.setColorAt(i, color.setRGB(1.5 * (1 - life * 0.6), 0.52 * (1 - life) ** 1.4 + 0.03, 0.09 * (1 - life) ** 2))
     }
     for (let i = 0; i < SMOKE; i += 1) {
       const life = (time.current * 0.16 + i / SMOKE) % 1
@@ -48,10 +48,10 @@ export function FireEffect({ y, spread }: { y: number; spread: number }) {
   return (
     <group>
       <instancedMesh ref={flameRef} args={[undefined, undefined, FLAMES]} frustumCulled={false}>
-        <icosahedronGeometry args={[1, 1]} /><meshBasicMaterial transparent opacity={0.85} depthWrite={false} />
+        <icosahedronGeometry args={[1, 1]} /><meshBasicMaterial transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
       </instancedMesh>
       <instancedMesh ref={smokeRef} args={[undefined, undefined, SMOKE]} frustumCulled={false}>
-        <icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#3c3c40" transparent opacity={0.34} depthWrite={false} roughness={1} />
+        <icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#3c3c40" transparent opacity={0.13} depthWrite={false} roughness={1} />
       </instancedMesh>
       <pointLight ref={lightRef} position={[0, y + 1.2, 0]} color="#ff6a24" distance={16} decay={1.6} />
     </group>

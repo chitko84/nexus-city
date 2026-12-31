@@ -7,6 +7,8 @@ const FLAMES = 150
 const SMOKE = 60
 
 export function FireEffect({ y, spread }: { y: number; spread: number }) {
+  // Overlapping additive flames need the high-quality HDR pass; without it they clip to white.
+  const glowing = useCityStore((state) => state.quality === 'high')
   const flameRef = useRef<THREE.InstancedMesh>(null)
   const smokeRef = useRef<THREE.InstancedMesh>(null)
   const lightRef = useRef<THREE.PointLight>(null)
@@ -47,10 +49,10 @@ export function FireEffect({ y, spread }: { y: number; spread: number }) {
 
   return (
     <group>
-      <instancedMesh ref={flameRef} args={[undefined, undefined, FLAMES]} frustumCulled={false}>
-        <icosahedronGeometry args={[1, 1]} /><meshBasicMaterial transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
+      <instancedMesh ref={flameRef} args={[undefined, undefined, FLAMES]} frustumCulled={false} renderOrder={2}>
+        <icosahedronGeometry args={[1, 1]} /><meshBasicMaterial transparent opacity={glowing ? 0.55 : 0.7} blending={glowing ? THREE.AdditiveBlending : THREE.NormalBlending} depthWrite={false} />
       </instancedMesh>
-      <instancedMesh ref={smokeRef} args={[undefined, undefined, SMOKE]} frustumCulled={false}>
+      <instancedMesh ref={smokeRef} args={[undefined, undefined, SMOKE]} frustumCulled={false} renderOrder={1}>
         <icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#3c3c40" transparent opacity={0.13} depthWrite={false} roughness={1} />
       </instancedMesh>
       <pointLight ref={lightRef} position={[0, y + 1.2, 0]} color="#ff6a24" distance={16} decay={1.6} />
